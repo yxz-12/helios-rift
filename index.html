@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>HELIOS RIFT</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23e8c48a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237fdcff'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Minimal Title Overlay -->
+    <div id="title-overlay" class="overlay visible">
+      <div class="title-block">
+        <div class="title-eyebrow">ORBITAL SECTOR 09 // DYSON REMNANT</div>
+        <h1 class="title-main">HELIOS RIFT</h1>
+        <button id="launch-btn" class="launch-btn" type="button">
+          <span class="btn-dot"></span>
+          <span>LAUNCH</span>
+        </button>
+        <div class="title-hint">MOUSE / WASD &nbsp;·&nbsp; SPACE / HOLD CLICK BOOST</div>
+      </div>
+    </div>
+
+    <!-- Active Minimal Telemetry HUD -->
+    <div id="hud-overlay" class="hud hidden">
+      <!-- Top-left: Distance & Score -->
+      <div class="hud-corner hud-tl">
+        <div class="hud-label">RANGE</div>
+        <div class="hud-value"><span id="hud-dist">0.00</span><span class="hud-unit">KM</span></div>
+        <div class="hud-sub">SCORE <span id="hud-score">0</span></div>
+      </div>
+
+      <!-- Top-right: Multiplier & Mute -->
+      <div class="hud-corner hud-tr">
+        <div class="hud-tr-row">
+          <div>
+            <div class="hud-label">SYNC</div>
+            <div class="hud-value hud-accent">×<span id="hud-mult">1</span></div>
+          </div>
+          <button id="mute-btn" class="icon-btn" type="button" aria-label="Toggle audio" title="Audio">
+            <span id="mute-icon">SFX</span>
+          </button>
+        </div>
+        <div class="hud-sub" id="hud-gates">GATES 0</div>
+      </div>
+
+      <!-- Bottom-left: Shield Integrity -->
+      <div class="hud-corner hud-bl">
+        <div class="hud-label">HULL SHIELD</div>
+        <div class="shield-cells" id="hud-shields">
+          <span class="shield-cell active"></span>
+          <span class="shield-cell active"></span>
+          <span class="shield-cell active"></span>
+          <span class="shield-cell active"></span>
+        </div>
+        <div class="hud-sub" id="hud-status">NOMINAL</div>
+      </div>
+
+      <!-- Bottom-right: Velocity & Energy Arc -->
+      <div class="hud-corner hud-br">
+        <div class="energy-arc-wrap">
+          <svg class="energy-arc" viewBox="0 0 110 110">
+            <circle class="arc-track" cx="55" cy="55" r="46" />
+            <circle id="hud-energy-arc" class="arc-fill" cx="55" cy="55" r="46" />
+          </svg>
+          <div class="speed-readout">
+            <div class="hud-value"><span id="hud-speed">1.42</span></div>
+            <div class="hud-unit">KM/S</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spatial Reticle & Next Gate Indicator -->
+      <div id="reticle" class="reticle">
+        <span class="ret-tick ret-l"></span>
+        <span class="ret-tick ret-r"></span>
+        <span class="ret-tick ret-t"></span>
+        <span class="ret-tick ret-b"></span>
+        <span class="ret-dot"></span>
+      </div>
+      <div id="gate-marker" class="gate-marker">
+        <span class="gate-diamond"></span>
+        <span id="gate-dist-tag" class="gate-tag">120M</span>
+      </div>
+
+      <!-- Transient micro event cue -->
+      <div id="event-toast" class="event-toast"></div>
+    </div>
+
+    <!-- Minimal Game Over Overlay -->
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="title-block">
+        <div class="title-eyebrow">TELEMETRY LOST</div>
+        <h2 class="gameover-title">SIGNAL SEVERED</h2>
+        <div class="gameover-stats">
+          <div><span class="stat-k">RANGE</span><span id="go-dist" class="stat-v">0.00 KM</span></div>
+          <div><span class="stat-k">SCORE</span><span id="go-score" class="stat-v">0</span></div>
+          <div><span class="stat-k">GATES</span><span id="go-gates" class="stat-v">0</span></div>
+          <div><span class="stat-k">BEST</span><span id="go-best" class="stat-v">0</span></div>
+        </div>
+        <button id="relaunch-btn" class="launch-btn" type="button">
+          <span class="btn-dot"></span>
+          <span>RELAUNCH</span>
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

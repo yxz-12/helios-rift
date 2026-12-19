@@ -1,0 +1,21 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Local preview renders & temporary regenerated textures
+preview_renders/
+blender_scripts/textures/
+blender_scripts/__pycache__/
+*.blend1
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment & IDE
+.env
+.env.*
+.vscode/
+.idea/
